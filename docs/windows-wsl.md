@@ -35,11 +35,12 @@ git remote add upstream https://github.com/taskdeskdev/taskdesk
 nvm install        # the Node version in .nvmrc
 node -v            # must be 22.18 or newer
 corepack enable    # pnpm, in the version package.json names
+pnpm --version     # should match packageManager in package.json
 pnpm install
 pnpm build         # the web UI into dist/
 ```
 
-If corepack asks to download pnpm, answer `Y`. Before installing dependencies, you can check the tools with `python3 --version`, `make --version`, `g++ --version`, `jq --version` and `pnpm --version`. The pnpm version should match `packageManager` in [package.json](../package.json). If Node is too old, run `nvm install` and `nvm use` again inside the checkout.
+If corepack asks to download pnpm, answer `Y`. If the dependency install fails while building `node-pty`, check the tools with `python3 --version`, `make --version` and `g++ --version`. If a test cannot find `jq`, check `jq --version`. The pnpm version should match `packageManager` in [package.json](../package.json). If Node is too old, run `nvm install` and `nvm use` again inside the checkout.
 
 To edit from Windows, run `code .` in the folder: VS Code opens it through its WSL extension.
 
